@@ -1,34 +1,36 @@
-import { Geist, Geist_Mono } from "next/font/google";
-// 1. IMPORTAÇÃO DA NOVA FONTE SERIFADA (Estilo Medium)
-import { Literata } from "next/font/google"; 
+import { Oswald, Inter } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const oswald = Oswald({
+  variable: "--font-display",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-// 2. DEFININDO A FONTE LITERATA
-const literata = Literata({
-  variable: "--font-literata",
+const inter = Inter({
+  variable: "--font-body",
   subsets: ["latin"],
 });
 
 export const metadata = {
-  title: "Vitoria Souza Portifólio",
-  description: "Portifolio",
+  title: "Vitória Souza — Portfólio",
+  description:
+    "Portfólio de Vitória Souza, desenvolvedora front-end especializada em React, Next.js e TypeScript.",
+  openGraph: {
+    title: "Vitória Souza — Portfólio",
+    description:
+      "Portfólio de Vitória Souza, desenvolvedora front-end especializada em React, Next.js e TypeScript.",
+    images: ["/perfil.png"],
+    locale: "pt_BR",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="pt-br">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${literata.variable} antialiased text-foreground`}
+        className={`${oswald.variable} ${inter.variable} antialiased text-foreground`}
       >
         {children}
       </body>

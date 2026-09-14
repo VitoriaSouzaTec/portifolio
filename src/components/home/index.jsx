@@ -1,61 +1,94 @@
-'use client';
+"use client";
 
-import { Linkedin, Github, Mouse, ArrowDown, Mail, Instagram } from 'lucide-react';
-import Image from 'next/image';
+import Image from "next/image";
+import { motion } from "framer-motion";
+import { profile } from "@/data/portfolio";
+
+const menu = [
+  { label: "Start", href: "#sobre" },
+  { label: "Projects", href: "#projetos" },
+  { label: "Contact", href: "#contato" },
+];
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 28 },
+  show: (delay = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] },
+  }),
+};
 
 export default function HomeComponent() {
-
-  const primaryNotionColor = 'text-foreground';
-  const buttonHoverColor = 'hover:bg-gold-dim hover:text-gold';
-
   return (
-    <>
-      <div className="
-        flex flex-col-reverse md:flex-row justify-center items-center 
-        mt-20 space-y-8 md:space-y-0 md:space-x-12 
-        shadow-lg rounded-xl p-6 md:p-10 lg:p-12 
-        text-foreground w-[90%] md:w-full mx-auto max-w-6xldr
-        min-h-[550px]
-      " id='home'>
-
-
-        <div className="flex md:flex-col gap-6 justify-center md:pt-2">
-
-          <a href="https://www.linkedin.com/in/vitoria-souza-3a50521b7/" target="_blank" rel="noreferrer" className={`${buttonHoverColor} p-2 rounded-md transition-colors duration-200`}>
-            <Linkedin className={`${primaryNotionColor} w-4 h-4 md:w-7 md:h-7`} />
-          </a>
-          <a href="https://github.com/VitoriaSouzaTec" target="_blank" rel="noreferrer" className={`${buttonHoverColor} p-2 rounded-md transition-colors duration-200`}>
-            <Github className={`${primaryNotionColor} w-4 h-4 md:w-7 md:h-7`} />
-          </a>
-          <a href="mailto:vitoriasouzatec@gmail.com" target="_blank" rel="noreferrer" className={`${buttonHoverColor} p-2 rounded-md transition-colors duration-200`}>
-            <Mail className={`${primaryNotionColor} w-4 h-4 md:w-7 md:h-7`} />
-          </a>
-        </div>
-
-        <div className="flex flex-col space-y-4 text-center md:text-left text-foreground 
-                         text-lg md:text-xl max-w-md md:max-w-xl font-serif">
-          <h1 className="text-3xl md:text-5xl font-bold font-sans">👋🏼 Oi! Meu nome é Vitória</h1>
-          <p>
-            Desenvolvedora de Software Júnior, especializada em <strong className="font-extrabold font-sans">desenvolvimento Full Stack</strong>
-          </p>
-        </div>
-        <div className="flex justify-center mb-4 md:mb-0">
-          <Image
-            src="/perfil.png"
-            alt="Foto de perfil de Vitória Souza"
-            width={380}
-            height={380}
-            className="rounded-xl object-cover   shadow-lg"
-            priority
+    <section
+      id="hero"
+      className="relative min-h-screen w-full flex items-center overflow-hidden pt-16"
+    >
+      <div className="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-2 gap-10 items-center py-16">
+        {/* Foto + blob vermelho */}
+        <motion.div
+          initial="hidden"
+          animate="show"
+          variants={fadeUp}
+          custom={0.1}
+          className="relative flex justify-center md:justify-start order-2 md:order-1"
+        >
+          <div
+            className="hero-blob absolute rounded-full -z-10"
+            style={{ width: "min(70vw, 380px)", height: "min(70vw, 380px)", left: "-10%" }}
+            aria-hidden="true"
           />
+          <div className="relative w-[70vw] max-w-[340px] md:max-w-[380px] aspect-[380/460]">
+            <Image
+              src={profile.photo}
+              alt={`Foto de perfil de ${profile.name}`}
+              fill
+              sizes="(max-width: 768px) 70vw, 380px"
+              priority
+              className="rounded-2xl object-cover"
+            />
+          </div>
+        </motion.div>
+
+        {/* Texto + menu */}
+        <div className="order-1 md:order-2 flex flex-col gap-8">
+          <motion.div initial="hidden" animate="show" variants={fadeUp} custom={0.2}>
+            <div className="flex items-end gap-4 flex-wrap">
+              <h1 className="text-metal font-display text-[3.2rem] sm:text-7xl lg:text-8xl leading-[0.9]">
+                {profile.name}
+              </h1>
+              <span className="font-display text-2xl sm:text-3xl text-accent-blue-lt tracking-widest pb-2">
+                {profile.year}
+              </span>
+            </div>
+
+            <p className="mt-4 flex items-center gap-3 text-text-secondary text-sm tracking-[0.2em] uppercase">
+              <span className="w-2.5 h-2.5 bg-accent-blue inline-block" aria-hidden="true" />
+              {profile.role}
+            </p>
+          </motion.div>
+
+          <motion.nav
+            initial="hidden"
+            animate="show"
+            variants={fadeUp}
+            custom={0.35}
+            aria-label="Menu principal"
+            className="flex flex-col gap-4"
+          >
+            {menu.map((item) => (
+              <a key={item.label} href={item.href} className="game-menu-item">
+                {item.label}
+              </a>
+            ))}
+          </motion.nav>
         </div>
       </div>
-      
-      <div className="mt-8 w-full flex justify-center items-center gap-1 text-muted-foreground animate-bounce">
-        <Mouse size={20} />
-        <p className="text-sm">Role para baixo!</p>
-        <ArrowDown size={20} />
+
+      <div className="scroll-hint">
+        <span>Role para baixo</span>
       </div>
-    </>
+    </section>
   );
 }

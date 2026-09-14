@@ -1,90 +1,135 @@
-import * as React from 'react';
-import Timeline from '@mui/lab/Timeline';
-import TimelineItem from '@mui/lab/TimelineItem';
-import TimelineSeparator from '@mui/lab/TimelineSeparator';
-import TimelineConnector from '@mui/lab/TimelineConnector';
-import TimelineContent from '@mui/lab/TimelineContent';
-import TimelineDot from '@mui/lab/TimelineDot';
+"use client";
+
+import { motion } from "framer-motion";
+import { education, experience, languages } from "@/data/portfolio";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 28 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
+};
 
 export default function AlternateReverseTimeline() {
-
-  const primaryTextColor = 'var(--gold)';
-  const neutralDotColor = 'var(--gold-dim)';
-
   return (
+    <div className="flex flex-col gap-14">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14">
+        {/* Formação */}
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={fadeUp}
+        >
+          <span className="text-accent-blue-lt text-xs font-bold uppercase tracking-[0.3em]">
+            Formação
+          </span>
 
-    <div className="w-[90%] md:w-full max-w-6xl mx-auto px-6 py-12 mt-20  shadow-lg rounded-xl border border-primary/40 bg-background/50 backdrop-blur-sm" id='education'>
+          <ol className="mt-5 space-y-7">
+            {education.map((item) => (
+              <li key={item.course} className="relative pl-6">
+                <span className="timeline-dot absolute left-0 top-1" />
+                <span className="timeline-line" />
+                <h3 className="font-display text-lg tracking-wide text-text-primary">
+                  {item.course}
+                </h3>
+                <p className="text-sm text-text-secondary mt-0.5">{item.institution}</p>
+                <div className="flex items-center gap-2 mt-1.5">
+                  <span className="text-xs text-text-muted">{item.period}</span>
+                  <span
+                    className={`text-[0.6rem] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${
+                      item.status === "cursando"
+                        ? "text-accent-blue-lt border-accent-blue/40 bg-accent-blue/10"
+                        : "text-text-secondary border-border-subtle"
+                    }`}
+                  >
+                    {item.status}
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+        {/* Experiência */}
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={fadeUp}
+        >
+          <span className="text-accent-blue-lt text-xs font-bold uppercase tracking-[0.3em]">
+            Experiência
+          </span>
 
-        {/* Coluna Educação */}
-        <div>
-          <div className="flex justify-center mb-8">
-            <span className={`text-3xl font-bold font-sans text-foreground`}>Educação</span>
-          </div>
-          <div className="education information max-w-2xl mx-auto">
-            <Timeline position="alternate-reverse">
-              {/* Item 1: ADS */}
-              <TimelineItem>
-                <TimelineSeparator>
-                  <TimelineDot sx={{ bgcolor: 'var(--gold)' }} />
-                  <TimelineConnector sx={{ bgcolor: 'var(--gold-dim)' }} />
-                </TimelineSeparator>
-                <TimelineContent
-                  className={`text-foreground pb-8 pl-4 pr-4 font-serif`}
-                  sx={{ py: '12px', px: 2 }}
-                >
-                  <h3 className="text-lg font-bold font-sans">Análise e Desenvolvimento de Sistemas</h3>
-                  <p className='text-sm text-gray-500'>Universidade Maurício de Nassau (Cursando)</p>
-                </TimelineContent>
-              </TimelineItem>
-
-              {/* Item 2: Full-Stack */}
-              <TimelineItem>
-                <TimelineSeparator>
-                  <TimelineDot sx={{ bgcolor: 'var(--gold)' }} />
-                  <TimelineConnector sx={{ bgcolor: 'var(--gold-dim)' }} />
-                </TimelineSeparator>
-                <TimelineContent
-                  className={`text-foreground pb-8 pl-4 pr-4 font-serif`}
-                  sx={{ py: '12px', px: 2 }}
-                >
-                  <h3 className="text-lg font-bold font-sans">Desenvolvimento Full-Stack</h3>
-                  <p className='text-sm text-gray-500'>Digital College (Concluído)</p>
-                </TimelineContent>
-              </TimelineItem>
-            </Timeline>
-          </div>
-        </div>
-
-        {/* Coluna Carreira */}
-        <div>
-          <div className="flex justify-center mb-8">
-            <span className={`text-3xl font-bold font-sans text-foreground`}>Carreira</span>
-          </div>
-          <div className="career information max-w-2xl mx-auto">
-            <Timeline position="alternate-reverse">
-              <TimelineItem>
-                <TimelineSeparator>
-                  <TimelineDot sx={{ bgcolor: 'var(--gold)' }} />
-                  <TimelineConnector sx={{ bgcolor: 'var(--gold-dim)' }} />
-                </TimelineSeparator>
-                <TimelineContent
-                  className={`text-foreground pb-8 pl-4 pr-4 font-serif`}
-                  sx={{ py: '12px', px: 2 }}
-                >
-                  <h3 className="text-lg font-bold font-sans">Estágio em Front-end</h3>
-                  <p className='text-sm text-gray-500 mb-2'>Avanti Desenvolvimento de Sistemas LTDA (Atual)</p>
-                  <p className="text-sm/relaxed text-gray-600">
-                    Atuação no desenvolvimento e manutenção de interfaces utilizando VTEX, ReactJS, JavaScript e TypeScript, com foco em aplicações front-end modernas. Experiência no consumo e integração de APIs GraphQL, além de contato inicial com Node.js para compreensão do fluxo backend e integração com serviços.
-                  </p>
-                </TimelineContent>
-              </TimelineItem>
-            </Timeline>
-          </div>
-        </div>
-
+          <ol className="mt-5 space-y-7">
+            {experience.map((item) => (
+              <li key={item.role} className="relative pl-6">
+                <span className="timeline-dot absolute left-0 top-1" />
+                <span className="timeline-line" />
+                <h3 className="font-display text-lg tracking-wide text-text-primary">
+                  {item.role}
+                </h3>
+                <p className="text-sm text-text-secondary mt-0.5">{item.company}</p>
+                <span className="text-xs text-text-muted block mt-1.5">{item.period}</span>
+                <ul className="mt-3 space-y-1.5">
+                  {item.bullets.map((bullet) => (
+                    <li key={bullet} className="text-sm text-text-secondary leading-relaxed flex gap-2">
+                      <span className="text-accent-blue-lt">—</span>
+                      {bullet}
+                    </li>
+                  ))}
+                </ul>
+                {item.stores && item.stores.length > 0 && (
+                  <div className="mt-3">
+                    <span className="text-[0.6rem] font-bold uppercase tracking-widest text-text-muted">
+                      Lojas que já desenvolvi
+                    </span>
+                    <div className="flex flex-wrap gap-1.5 mt-2">
+                      {item.stores.map((store) => (
+                        <span key={store} className="project-tag">
+                          {store}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ol>
+        </motion.div>
       </div>
+
+      {/* Idiomas */}
+      <motion.div
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.3 }}
+        variants={fadeUp}
+        className="max-w-md"
+      >
+        <span className="text-accent-blue-lt text-xs font-bold uppercase tracking-[0.3em]">
+          Idiomas
+        </span>
+
+        <div className="mt-5 space-y-4">
+          {languages.map((lang) => (
+            <div key={lang.name}>
+              <div className="flex items-center justify-between text-sm mb-1.5">
+                <span className="text-text-primary font-medium">{lang.name}</span>
+                <span className="text-text-muted text-xs">{lang.level}%</span>
+              </div>
+              <div className="lang-bar-track">
+                <motion.div
+                  className="lang-bar-fill"
+                  initial={{ width: 0 }}
+                  whileInView={{ width: `${lang.level}%` }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </motion.div>
     </div>
   );
 }

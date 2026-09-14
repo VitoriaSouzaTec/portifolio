@@ -14,7 +14,7 @@ const resultados = [
 const servicos = [
   {
     icon: "mdi:storefront-outline",
-    color: "#c9a84c",
+    color: "#6FA8FF",
     titulo: "Site que Vende de Verdade",
     subtitulo: "Landing Page & Institucional",
     problema: "Seu site existe mas ninguém compra?",
@@ -26,7 +26,7 @@ const servicos = [
   },
   {
     icon: "mdi:cart-outline",
-    color: "#60a5fa",
+    color: "#2F6FED",
     titulo: "E-commerce de Alta Performance",
     subtitulo: "Loja Virtual Completa",
     problema: "Perdendo vendas por uma loja amadora?",
@@ -89,8 +89,8 @@ export default function ServicosSection() {
   return (
     <section className="relative py-24 mx-auto max-w-7xl px-5 sm:px-8 border-t border-primary/10" id="servicos">
       <div className="text-center mb-14 reveal">
-        <span className="text-[0.65rem] font-bold uppercase tracking-widest" style={{ color: "var(--gold)" }}>Soluções Digitais</span>
-        <h2 className="text-3xl sm:text-4xl font-extrabold mt-2 text-white">Como posso ajudar</h2>
+        <span className="text-[0.65rem] font-bold uppercase tracking-widest text-accent-blue-lt">Soluções Digitais</span>
+        <h2 className="text-metal font-display text-3xl sm:text-4xl mt-2">Como posso ajudar</h2>
         <div className="section-divider mx-auto mt-4" />
       </div>
 
@@ -99,7 +99,7 @@ export default function ServicosSection() {
           <div
             key={s.titulo}
             className={`reveal-scale delay-${(i + 1) * 100} glass-card flex flex-col cursor-pointer transition-all hover:scale-[1.02]`}
-            style={s.destaque ? { border: "1px solid rgba(201,168,76,0.35)", boxShadow: "0 0 40px rgba(201,168,76,0.08)" } : {}}
+            style={s.destaque ? { border: "1px solid rgba(47,111,237,0.35)", boxShadow: "0 0 40px rgba(47,111,237,0.08)" } : {}}
             onClick={() => setModalServico(s)}
           >
             <div className="flex items-center gap-3 mb-4">
@@ -108,24 +108,24 @@ export default function ServicosSection() {
                 <iconify-icon icon={s.icon} width="24" style={{ color: s.color }} />
               </div>
               <div>
-                <p className="text-[0.6rem] font-bold uppercase tracking-widest" style={{ color: "var(--text-tertiary)" }}>{s.subtitulo}</p>
-                <h3 className="text-base font-extrabold text-white">{s.titulo}</h3>
+                <p className="text-[0.6rem] font-bold uppercase tracking-widest text-text-muted">{s.subtitulo}</p>
+                <h3 className="text-base font-bold text-text-primary">{s.titulo}</h3>
               </div>
             </div>
 
-            <p className="text-sm leading-relaxed flex-1" style={{ color: "var(--text-secondary)" }}>{s.descricao}</p>
+            <p className="text-sm leading-relaxed flex-1 text-text-secondary">{s.descricao}</p>
 
             <ul className="mt-5 space-y-2">
               {s.entrega.slice(0, 4).map((item) => (
-                <li key={item} className="flex items-start gap-2 text-xs" style={{ color: "var(--text-secondary)" }}>
-                  <iconify-icon icon="mdi:check-circle" width="14" style={{ color: "var(--gold)", flexShrink: 0, marginTop: "1px" }} />
+                <li key={item} className="flex items-start gap-2 text-xs text-text-secondary">
+                  <iconify-icon icon="mdi:check-circle" width="14" style={{ color: "var(--accent-blue-lt)", flexShrink: 0, marginTop: "1px" }} />
                   {item}
                 </li>
               ))}
             </ul>
 
             <a href={WHATSAPP} target="_blank" rel="noopener"
-              className="btn-ghost mt-6 justify-center border border-primary/20 hover:bg-gold-dim"
+              className="btn-ghost mt-6 justify-center"
               onClick={(e) => e.stopPropagation()}>
               Conversar sobre este projeto
             </a>
@@ -141,8 +141,7 @@ export default function ServicosSection() {
             onClick={() => setModalServico(null)}
           />
           <div className="relative max-w-lg w-full">
-            <div className="rounded-2xl p-6 shadow-2xl overflow-y-auto max-h-[90vh]"
-              style={{ background: "var(--bg-elevated)", border: "1px solid var(--glass-border-hover)" }}>
+            <div className="rounded-2xl p-6 shadow-2xl overflow-y-auto max-h-[90vh] bg-bg-elevated border border-border-subtle">
 
               <div className="flex items-center justify-between mb-5">
                 <div className="flex items-center gap-3">
@@ -150,41 +149,40 @@ export default function ServicosSection() {
                     style={{ background: `${modalServico.color}18` }}>
                     <iconify-icon icon={modalServico.icon} width="22" style={{ color: modalServico.color }} />
                   </div>
-                  <h3 className="text-lg font-bold text-white">{modalServico.titulo}</h3>
+                  <h3 className="text-lg font-bold text-text-primary">{modalServico.titulo}</h3>
                 </div>
-                <button 
-                  className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors" 
+                <button
+                  className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors"
                   onClick={() => setModalServico(null)}
                 >
                   <iconify-icon icon="mdi:close" width="18" />
                 </button>
               </div>
 
-              <p className="text-sm leading-relaxed mb-5" style={{ color: "var(--text-secondary)" }}>
+              <p className="text-sm leading-relaxed mb-5 text-text-secondary">
                 {modalServico.descricao}
               </p>
 
-              <h4 className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "var(--gold)" }}>
+              <h4 className="text-xs font-bold uppercase tracking-widest mb-3 text-accent-blue-lt">
                 Tudo que está incluído:
               </h4>
               <ul className="space-y-2 mb-6">
                 {modalServico.entrega.map((item) => (
-                  <li key={item} className="flex items-start gap-2 text-sm" style={{ color: "var(--text-secondary)" }}>
-                    <iconify-icon icon="mdi:check-circle" width="16" style={{ color: "var(--gold)", flexShrink: 0, marginTop: "2px" }} />
+                  <li key={item} className="flex items-start gap-2 text-sm text-text-secondary">
+                    <iconify-icon icon="mdi:check-circle" width="16" style={{ color: "var(--accent-blue-lt)", flexShrink: 0, marginTop: "2px" }} />
                     {item}
                   </li>
                 ))}
               </ul>
 
-              <div className="flex items-center justify-between py-4 mb-5"
-                style={{ borderTop: "1px solid var(--glass-border)", borderBottom: "1px solid var(--glass-border)" }}>
+              <div className="flex items-center justify-between py-4 mb-5 border-t border-b border-border-subtle">
                 <div>
-                  <span className="text-xs" style={{ color: "var(--text-tertiary)" }}>Investimento</span>
-                  <p className="font-bold" style={{ color: "var(--gold-light)" }}>{modalServico.preco}</p>
+                  <span className="text-xs text-text-muted">Investimento</span>
+                  <p className="font-bold text-accent-blue-lt">{modalServico.preco}</p>
                 </div>
                 <div className="text-right">
-                  <span className="text-xs" style={{ color: "var(--text-tertiary)" }}>Prazo estimado</span>
-                  <p className="font-bold text-white">{modalServico.prazo}</p>
+                  <span className="text-xs text-text-muted">Prazo estimado</span>
+                  <p className="font-bold text-text-primary">{modalServico.prazo}</p>
                 </div>
               </div>
 
