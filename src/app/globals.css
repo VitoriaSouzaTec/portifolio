@@ -121,11 +121,6 @@ button, summary { cursor: pointer; }
 }
 
 .hero-copy { container-type: inline-size; }
-.hero-kicker {
-  color: var(--muted);
-  margin-bottom: 1.15rem;
-  font-size: clamp(.75rem, 1.2vw, .95rem);
-}
 
 .hero-title {
   font: 900 clamp(1.45rem, 7.8cqi, 5.15rem)/1.05 var(--font-display);
