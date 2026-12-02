@@ -25,8 +25,15 @@ export default function Experience() {
       <details>
         <summary>Formação e idiomas</summary>
         <ul className="education-list">
-          {education.map(({ course, institution, period, status }) => (
-            <li key={course}><strong>{course}</strong><br />{institution}<br />{period} · {status}</li>
+          {education.map(({ course, institution, period, status, topics }) => (
+            <li key={course}>
+              <strong>{course}</strong><br />{institution}<br />{period} · {status}
+              {topics && (
+                <ul className="contributions">
+                  {topics.map((topic) => <li key={topic}>{topic}</li>)}
+                </ul>
+              )}
+            </li>
           ))}
         </ul>
         <p>Idiomas: {languages.map(({ name }) => name).join(" e ")}</p>

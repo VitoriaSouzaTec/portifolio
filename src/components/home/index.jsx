@@ -1,3 +1,4 @@
+import { profile } from "@/data/portfolio";
 import PortraitWindow from "./portrait-window";
 
 export default function HomeComponent() {
@@ -13,7 +14,10 @@ export default function HomeComponent() {
           Crio interfaces e aplicações web com foco em desempenho,
           manutenção e integração entre front-end e back-end.
         </p>
-        <a className="btn-primary" href="#projetos">Explorar projetos</a>
+        <div className="hero-actions">
+          <a className="btn-primary" href="#projetos">Explorar projetos</a>
+          <a className="btn-secondary" href={profile.resumeUrl} download>Baixar currículo (PDF)</a>
+        </div>
       </div>
       <PortraitWindow />
     </section>

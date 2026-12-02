@@ -3,9 +3,9 @@ import SectionHeading from "@/components/section-heading";
 
 const groups = [
   { title: "Front-end", labels: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "VTEX IO", "Sass", "Figma"] },
-  { title: "Back-end", labels: ["Node.js", "Express", "GraphQL", "JWT", "Better Auth", "Swagger"] },
+  { title: "Back-end", labels: ["Java", "Spring Boot", "Node.js", "Express", "GraphQL", "JWT", "Better Auth", "Swagger"] },
   { title: "Banco de dados", labels: ["PostgreSQL", "Prisma", "Drizzle ORM", "Sequelize"] },
-  { title: "DevOps", labels: ["Git", "GitHub", "Docker"] },
+  { title: "Cloud e DevOps", labels: ["Azure", "Git", "GitHub", "Docker"] },
 ];
 
 export default function StackSection() {
@@ -17,7 +17,12 @@ export default function StackSection() {
           <div key={title}>
             <h3>{title}</h3>
             <ul className="tags">
-              {stack.filter(({ label }) => labels.includes(label)).map(({ label }) => <li key={label}>{label}</li>)}
+              {stack.filter(({ label }) => labels.includes(label)).map(({ icon, label }) => (
+                <li key={label}>
+                  <img src={icon} alt="" width={16} height={16} loading="lazy" />
+                  {label}
+                </li>
+              ))}
             </ul>
           </div>
         ))}

@@ -12,7 +12,7 @@ export const profile = {
   bio: [
     "Olá! Sou a Vitória, desenvolvedora front-end apaixonada por transformar interfaces em experiências rápidas e bem construídas.",
     "Comecei estudando para montar minha própria loja online e hoje curso Análise e Desenvolvimento de Sistemas para aprofundar minhas competências full stack.",
-    "Atuo como desenvolvedora front-end na Avanti, trabalhando com VTEX IO, React e TypeScript no dia a dia, sempre aberta a novos aprendizados e desafios.",
+    "Atuo como desenvolvedora front-end na Avanti, onde trabalho com VTEX IO, React, TypeScript e outras tecnologias. Entre as lojas em que atuei estão Vivara, Marisa, Santuário Nacional, Marin e Sigma Tools.",
   ],
 };
 
@@ -44,27 +44,30 @@ export const socials = [
 ];
 
 export const stack = [
-  { icon: "logos:react", label: "React" },
-  { icon: "simple-icons:nextdotjs", label: "Next.js", color: "#ffffff" },
-  { icon: "logos:typescript-icon", label: "TypeScript" },
-  { icon: "logos:javascript", label: "JavaScript" },
-  { icon: "logos:nodejs-icon", label: "Node.js" },
-  { icon: "logos:tailwindcss-icon", label: "Tailwind CSS" },
-  { icon: "logos:git-icon", label: "Git" },
-  { icon: "simple-icons:vtex", label: "VTEX IO", color: "#ED1450" },
-  { icon: "logos:figma", label: "Figma" },
-  { icon: "logos:postgresql", label: "PostgreSQL" },
-  { icon: "logos:prisma", label: "Prisma", invert: true },
-  { icon: "logos:github-icon", label: "GitHub", invert: true },
-  { icon: "simple-icons:drizzle", label: "Drizzle ORM", color: "#C5F74F" },
-  { icon: "logos:sequelize", label: "Sequelize" },
-  { icon: "logos:express", label: "Express", invert: true },
-  { icon: "logos:jwt-icon", label: "JWT" },
-  { icon: "simple-icons:betterauth", label: "Better Auth", color: "#ffffff" },
-  { icon: "logos:docker-icon", label: "Docker" },
-  { icon: "logos:swagger", label: "Swagger" },
-  { icon: "logos:sass", label: "Sass" },
-  { icon: "logos:graphql", label: "GraphQL" },
+  { icon: "/stack/logos-react.svg", label: "React" },
+  { icon: "/stack/simple-icons-nextdotjs.svg", label: "Next.js" },
+  { icon: "/stack/logos-typescript-icon.svg", label: "TypeScript" },
+  { icon: "/stack/logos-javascript.svg", label: "JavaScript" },
+  { icon: "/stack/logos-nodejs-icon.svg", label: "Node.js" },
+  { icon: "/stack/logos-java.svg", label: "Java" },
+  { icon: "/stack/simple-icons-springboot.svg", label: "Spring Boot" },
+  { icon: "/stack/logos-tailwindcss-icon.svg", label: "Tailwind CSS" },
+  { icon: "/stack/logos-git-icon.svg", label: "Git" },
+  { icon: "/stack/simple-icons-vtex.svg", label: "VTEX IO" },
+  { icon: "/stack/logos-figma.svg", label: "Figma" },
+  { icon: "/stack/logos-postgresql.svg", label: "PostgreSQL" },
+  { icon: "/stack/logos-prisma.svg", label: "Prisma" },
+  { icon: "/stack/logos-github-icon.svg", label: "GitHub" },
+  { icon: "/stack/simple-icons-drizzle.svg", label: "Drizzle ORM" },
+  { icon: "/stack/logos-sequelize.svg", label: "Sequelize" },
+  { icon: "/stack/logos-express.svg", label: "Express" },
+  { icon: "/stack/logos-jwt-icon.svg", label: "JWT" },
+  { icon: "/stack/simple-icons-betterauth.svg", label: "Better Auth" },
+  { icon: "/stack/logos-docker-icon.svg", label: "Docker" },
+  { icon: "/stack/logos-microsoft-azure.svg", label: "Azure" },
+  { icon: "/stack/logos-swagger.svg", label: "Swagger" },
+  { icon: "/stack/logos-sass.svg", label: "Sass" },
+  { icon: "/stack/logos-graphql.svg", label: "GraphQL" },
 ];
 
 export const education = [
@@ -73,6 +76,12 @@ export const education = [
     institution: "Geração Tech",
     period: "2026 — atual",
     status: "cursando",
+    topics: [
+      "Docker, Git, colaboração, orientação a objetos, SOLID e arquitetura limpa.",
+      "Estratégia de testes, automação de testes e integração contínua com CI/CD.",
+      "Integração de APIs de IA e LLMs, assistentes e automação de fluxos com n8n.",
+      "Fundamentos de system design e uso de IA para refatorar, revisar e documentar código.",
+    ],
   },
   {
     course: "Análise e Desenvolvimento de Sistemas (ADS)",
@@ -119,14 +128,43 @@ const GITHUB_PROFILE = "https://github.com/VitoriaSouzaTec";
 
 export const projects = [
   {
+    id: "chamavet",
+    title: "ChamaVet · Em desenvolvimento",
+    featured: true,
+    description:
+      "Plataforma que conecta clínicas veterinárias a profissionais para plantões e atendimentos sob demanda. O produto reúne um app mobile e um painel administrativo web.",
+    tags: ["Expo", "React Native", "TypeScript", "Supabase", "Next.js"],
+  },
+  {
+    id: "pedidos",
+    title: "API de Pedidos",
+    featured: true,
+    description:
+      "API REST para criar, consultar, pagar e cancelar pedidos. O domínio controla as transições de estado e armazena valores em centavos. O projeto inclui testes unitários e de integração HTTP, CI, Docker Compose, OpenAPI e métricas Prometheus.",
+    tags: ["TypeScript", "Express", "PostgreSQL", "Docker", "Vitest"],
+  },
+  {
+    id: "treinos",
+    title: "Sistema de Treinos",
+    featured: true,
+    description:
+      "Aplicação para planejar treinos, registrar sessões e acompanhar o progresso. A API em Fastify usa Prisma e PostgreSQL, oferece documentação OpenAPI e integra um assistente para criar planos personalizados.",
+    image: "/treinos-api.png",
+    tags: ["Next.js", "shadcn/ui", "Fastify", "Prisma"],
+    deployUrl: "https://front-treinos.vercel.app/",
+    githubUrl: "https://github.com/VitoriaSouzaTec/treinos-api",
+    size: "normal",
+  },
+  {
     id: "beware",
-    title: "E-Commerce Beware",
+    title: "E-commerce Bewear",
+    featured: true,
     description:
       "Aplicação full stack de e-commerce de roupas com Next.js, Stripe, Google Auth, Neon e Drizzle ORM.",
     image: "/tela-beware.png",
     tags: ["Next.js", "TypeScript", "Stripe", "Drizzle"],
     deployUrl: "https://bewearshop.vercel.app/",
-    githubUrl: GITHUB_PROFILE,
+    githubUrl: "https://github.com/VitoriaSouzaTec/E-Commerce-Bewear",
     size: "tall",
   },
   {
@@ -193,16 +231,5 @@ export const projects = [
     deployUrl: "https://barbearia-neww.vercel.app/",
     githubUrl: GITHUB_PROFILE,
     size: "wide",
-  },
-  {
-    id: "treinos",
-    title: "Sistema de Treinos",
-    description:
-      "SaaS de treinos com Next.js e Tailwind no front-end, backend em Fastify e Prisma.",
-    image: "/treinos-api.png",
-    tags: ["Next.js", "shadcn/ui", "Fastify", "Prisma"],
-    deployUrl: "https://front-treinos.vercel.app/",
-    githubUrl: GITHUB_PROFILE,
-    size: "normal",
   },
 ];
