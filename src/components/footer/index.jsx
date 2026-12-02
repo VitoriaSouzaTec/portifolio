@@ -2,10 +2,11 @@ import { profile } from "@/data/portfolio";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-border-subtle py-6 px-6">
-      <p className="text-center text-text-muted text-xs">
-        © {profile.year} {profile.name}
-      </p>
+    <footer className="site-footer">
+      <div className="site-width">
+        <a href="#hero" className="wordmark">VITORIA.DEV</a>
+        <span>© {profile.name}</span>
+      </div>
     </footer>
   );
 }

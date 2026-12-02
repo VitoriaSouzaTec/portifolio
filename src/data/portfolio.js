@@ -8,7 +8,7 @@ export const profile = {
   availability: "Disponível para novas oportunidades",
   email: "vitoriasouzatec@gmail.com",
   resumeUrl: "/curriculo.pdf",
-  photo: "/perfil.png",
+  photo: "/perfil.jpeg",
   bio: [
     "Olá! Sou a Vitória, desenvolvedora front-end apaixonada por transformar interfaces em experiências rápidas e bem construídas.",
     "Comecei estudando para montar minha própria loja online e hoje curso Análise e Desenvolvimento de Sistemas para aprofundar minhas competências full stack.",
