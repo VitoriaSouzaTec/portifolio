@@ -322,7 +322,8 @@ button, summary { cursor: pointer; }
 @media (max-width: 799px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: 2.75rem; }
   .hero-title { font-size: min(7.8cqi, 4rem); }
-  .portrait-window { width: min(53vw, 240px); aspect-ratio: .56; }
+  .hero-copy > .btn-primary { display: flex; margin-inline: auto; }
+  .portrait-window { width: min(53vw, 240px); aspect-ratio: .56; justify-self: center; }
   .portrait-bar { font-size: .66rem; }
 }
 
