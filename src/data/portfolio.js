@@ -74,8 +74,8 @@ export const education = [
   {
     course: "Engenharia de Software",
     institution: "Geração Tech",
-    period: "2026 — atual",
-    status: "cursando",
+    period: "Dezembro de 2026",
+    status: "concluído",
     topics: [
       "Docker, Git, colaboração, orientação a objetos, SOLID e arquitetura limpa.",
       "Estratégia de testes, automação de testes e integração contínua com CI/CD.",
