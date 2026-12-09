@@ -1,6 +1,4 @@
-import { education, experience, languages } from "@/data/portfolio";
-
-export default function Experience() {
+export default function Experience({ education, experience, languages, locale, t }) {
   return (
     <div className="experience-details">
       <ol className="timeline">
@@ -15,7 +13,7 @@ export default function Experience() {
               </ul>
             )}
             {stores && (
-              <ul className="tags" aria-label="Lojas atendidas">
+              <ul className="tags" aria-label={t.stores}>
                 {stores.map((store) => <li key={store}>{store}</li>)}
               </ul>
             )}
@@ -23,7 +21,7 @@ export default function Experience() {
         ))}
       </ol>
       <details>
-        <summary>Formação e idiomas</summary>
+        <summary>{t.education}</summary>
         <ul className="education-list">
           {education.map(({ course, institution, period, status, topics }) => (
             <li key={course}>
@@ -36,7 +34,7 @@ export default function Experience() {
             </li>
           ))}
         </ul>
-        <p>Idiomas: {languages.map(({ name }) => name).join(" e ")}</p>
+        <p>{t.languages} · {new Intl.ListFormat(locale).format(languages.map(({ name }) => name))}</p>
       </details>
     </div>
   );

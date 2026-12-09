@@ -1,22 +1,20 @@
-import { projects } from "@/data/portfolio";
 import SectionHeading from "@/components/section-heading";
 import ProjectCard from "./project-card";
 
-const featured = projects.filter((project) => project.featured);
-const additional = projects.filter((project) => !project.featured && project.id !== "cursos");
-
-export default function ProjectsSection() {
+export default function ProjectsSection({ projects, locale, t }) {
+  const featured = projects.filter((project) => project.featured);
+  const additional = projects.filter((project) => !project.featured);
   return (
     <section id="projetos" className="site-width site-section">
-      <SectionHeading>Projetos selecionados</SectionHeading>
+      <SectionHeading>{t.projects}</SectionHeading>
       <div className="projects-grid featured-projects">
-        {featured.map((project, index) => <ProjectCard key={project.id} project={project} index={index} />)}
+        {featured.map((project, index) => <ProjectCard key={project.id} project={project} locale={locale} t={t} index={index} />)}
       </div>
       <details className="mt-6">
-        <summary className="mb-4">Ver outros projetos</summary>
+        <summary className="mb-4">{t.moreProjects}</summary>
         <div className="projects-grid">
           {additional.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index + featured.length} />
+            <ProjectCard key={project.id} project={project} locale={locale} t={t} index={index + featured.length} />
           ))}
         </div>
       </details>

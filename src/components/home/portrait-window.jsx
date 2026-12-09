@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { profile } from "@/data/portfolio";
 
-export default function PortraitWindow() {
+export default function PortraitWindow({ alt }) {
   return (
     <div className="portrait-window scanlines">
       <div className="portrait-bar" aria-hidden="true">
@@ -11,7 +11,7 @@ export default function PortraitWindow() {
       <div className="portrait-image">
         <Image
           src={profile.photo}
-          alt={`Retrato de ${profile.name}`}
+          alt={alt}
           fill
           priority
           sizes="(min-width: 1600px) 290px, (min-width: 800px) 18vw, 240px"
