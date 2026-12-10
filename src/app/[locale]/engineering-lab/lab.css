@@ -1,0 +1,75 @@
+.engineering-hero {
+  border-left: 1px solid var(--border);
+  padding: clamp(2rem, 7vw, 6rem) 0 clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem);
+}
+
+.engineering-hero h1 {
+  font: 900 clamp(1.5rem, 5.5vw, 5rem)/1.08 var(--font-display);
+  letter-spacing: -.05em;
+  overflow-wrap: anywhere;
+}
+
+.engineering-hero p { max-width: 66ch; margin-top: 1.25rem; color: var(--muted); }
+.engineering-trail { display: flex; flex-wrap: wrap; gap: .65rem; margin-bottom: 1.25rem; color: var(--accent-text); font-size: .8rem; }
+.engineering-trail a:hover, .engineering-catalog a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.engineering-muted { color: var(--muted); font-size: .75rem; text-transform: uppercase; }
+
+.engineering-catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 1px;
+  border: 1px solid var(--border);
+  background: var(--border);
+}
+
+.engineering-catalog li { background: var(--surface); padding: 1.25rem; }
+.engineering-catalog h3 { margin-top: .4rem; }
+.engineering-catalog .engineering-available { box-shadow: inset 3px 0 var(--accent); }
+.engineering-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.4rem; }
+
+.engineering-modes { display: flex; flex-wrap: wrap; gap: 1px; border: 1px solid var(--border); background: var(--border); }
+.engineering-modes a { flex: 1 1 auto; padding: .7rem 1rem; background: var(--surface); text-align: center; }
+.engineering-modes a:hover, .engineering-modes a[aria-current] { color: var(--accent-text); box-shadow: inset 0 -2px var(--accent); }
+
+.engineering-simulation { padding-block: 1.25rem 3rem; }
+.engineering-notice { border-left: 2px solid var(--accent); padding: .65rem 1rem; color: var(--muted); background: var(--surface); font-size: .85rem; }
+.engineering-notice strong { color: var(--text); }
+.engineering-workbench, .engineering-output { display: grid; gap: 1rem; margin-top: 1rem; }
+.engineering-workbench { grid-template-columns: minmax(0, 1fr) minmax(230px, 28%); }
+.engineering-output { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.engineering-config, .engineering-output > section, .engineering-topology { border: 1px solid var(--border); background: var(--surface); padding: 1rem; min-width: 0; }
+.engineering-config { display: grid; gap: 1rem; align-content: start; }
+.engineering-config label { display: grid; gap: .35rem; font-size: .82rem; }
+.engineering-config select { width: 100%; border: 1px solid var(--border); background: var(--bg); padding: .55rem; }
+.engineering-config h2, .engineering-output h2 { font-weight: 600; font-size: 1.1rem; }
+.engineering-clear { justify-self: start; text-decoration: underline; font-size: .8rem; }
+.engineering-clear:disabled { color: var(--muted); cursor: default; }
+
+.engineering-topology {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 285px;
+  background: var(--bg) radial-gradient(var(--grid) 1px, transparent 1px) 0 0 / 16px 16px;
+}
+
+.engineering-topology figcaption { align-self: stretch; margin-bottom: 1rem; }
+.engineering-node { border: 1px solid var(--muted); padding: .5rem .3rem; background: var(--surface); text-align: center; font-size: clamp(.65rem, 1.35vw, .9rem); overflow-wrap: anywhere; }
+.engineering-client, .engineering-topology > .engineering-store { width: min(100%, 13rem); }
+.engineering-branches { display: flex; justify-content: center; gap: .35rem; width: 100%; }
+.engineering-branch { flex: 0 1 13rem; min-width: 0; text-align: center; }
+.engineering-branch > span { color: var(--accent-text); }
+.engineering-store { border-style: dashed; }
+.engineering-output dl, .engineering-output p { margin-top: .75rem; color: var(--muted); font-size: .85rem; }
+.engineering-output dl > div { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--border); padding: .35rem 0; }
+.engineering-doc > h3 { margin-block: 1.25rem .4rem; }
+.engineering-table { overflow-x: auto; }
+.engineering-table table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.engineering-table th, .engineering-table td { border: 1px solid var(--border); padding: .6rem; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.engineering-table thead { background: var(--surface); }
+
+@media (max-width: 799px) {
+  .engineering-workbench, .engineering-output { grid-template-columns: minmax(0, 1fr); }
+  .engineering-config { grid-row: 1; }
+}

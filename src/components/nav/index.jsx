@@ -36,6 +36,7 @@ export default function Nav({ locale, availability, suffix = "" }) {
           {anchors.map((id, index) => (
             <a key={id} href={`${home}#${id}`} onClick={() => setMenuOpen(false)}>{t.nav[index]}</a>
           ))}
+          <a href={`/${locale}/engineering-lab`} onClick={() => setMenuOpen(false)}>Engineering Lab</a>
         </nav>
         <div className="header-options">
           <p className="header-status">{availability}</p>
